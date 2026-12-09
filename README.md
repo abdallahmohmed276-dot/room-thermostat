@@ -2,7 +2,7 @@
 
 On/off room heating model built in MATLAB/Simulink: a relay with 1 °C hysteresis switches a heater between 20 and 0 to hold a room at a 22 °C setpoint while the outside stays at 10 °C.
 
-![Relay thermostat block diagram](room-thermostat-block-diagram.png)
+![Room thermostat model open in Simulink](room-thermostat-model.png)
 
 ## Overview
 
@@ -46,9 +46,9 @@ Sign convention: the setpoint enters the `Error` block's + port and the room tem
 
 ## Results
 
-![Relay thermostat response](room-thermostat-response.png)
+![Relay thermostat scope output](room-thermostat-scope.png)
 
-*Closed-loop response reproduced from the model's own parameters and relay settings. It is a re-plot of the simulated behaviour, not a screenshot taken inside MATLAB.*
+*Scope output from the model in MATLAB.*
 
 The room heats from 15 °C with the heater on continuously, enters the 21-23 °C band at about t = 17 s, and then cycles between 21 and 23 °C with a period of roughly 6 s as the relay switches the heater on and off.
 
@@ -58,8 +58,8 @@ The room heats from 15 °C with the heater on continuously, enters the 21-23 °C
 | --- | --- |
 | `room_thermostat.slx` | Simulink model |
 | `build_room_thermostat.m` | Script that rebuilds the model, saves it and runs the simulation |
-| `room-thermostat-block-diagram.png` | Block diagram of the model |
-| `room-thermostat-response.png` | Response figure |
+| `room-thermostat-model.png` | Model open in Simulink |
+| `room-thermostat-scope.png` | Scope output |
 
 GitHub cannot preview Simulink files, which is why the block diagram is included as an image.
 
@@ -71,4 +71,5 @@ Requires MATLAB with Simulink (base Simulink only, no extra toolboxes).
 
 **Option 2, rebuild from script:** put the folder on the MATLAB path and run `build_room_thermostat.m`. The script creates the model from scratch, saves it, opens the scope and simulates for 120 s. Note that it overwrites `room_thermostat.slx`.
 
-The model logs to the Scope only, with no To Workspace block, so the response figure above comes from re-plotting the same model equations rather than from a logged MATLAB variable.
+The model logs to the Scope only, with no To Workspace block, so the response figure above is the Scope trace itself.
+
